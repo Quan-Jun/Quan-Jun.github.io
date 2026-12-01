@@ -1,26 +1,355 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-   <link rel="stylesheet" href="style.css">
-  <title>Your Name</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Khoo Quan Jun | Incoming Medical Student</title>
+  <style>
+    :root {
+      --navy: #13294b;
+      --teal: #1f7a7a;
+      --teal-light: #e6f2f1;
+      --ink: #1f2933;
+      --muted: #5b6774;
+      --line: #dde3e8;
+      --bg: #f7f8f6;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; color: var(--navy); line-height: 1.25; }
+
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+    /* ---------- Header / hero ---------- */
+    header {
+      background: var(--navy);
+      color: var(--white);
+      padding: 56px 0 0;
+    }
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      flex-wrap: wrap;
+      padding-bottom: 40px;
+    }
+    .hero h1 { color: var(--white); font-size: 2.6rem; }
+    .hero .role { font-size: 1.15rem; color: #b9d7d6; margin: 6px 0 14px; }
+    .hero .tagline { max-width: 520px; color: #dbe4ee; }
+    .hero-text { flex: 1; min-width: 260px; }
+
+    /* Image placeholders */
+    .img-slot {
+      border: 2px dashed #9aa8b6;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #8695a4;
+      font-size: 0.85rem;
+      background: rgba(255,255,255,0.04);
+      padding: 12px;
+    }
+    .portrait { width: 180px; height: 180px; border-radius: 50%; color: #b9c6d3; border-color: #6f86a0; }
+    .img-wide { width: 100%; height: 200px; margin-bottom: 18px; background: var(--white); }
+    .img-small { width: 100%; height: 150px; margin-bottom: 14px; background: var(--white); }
+
+    /* ---------- Tabs ---------- */
+    nav.tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: #c8d4e0;
+      font: inherit;
+      font-size: 0.98rem;
+      padding: 14px 20px;
+      cursor: pointer;
+      border-radius: 8px 8px 0 0;
+      transition: background 0.2s, color 0.2s;
+    }
+    .tab-btn:hover { color: var(--white); background: rgba(255,255,255,0.08); }
+    .tab-btn.active { background: var(--bg); color: var(--navy); font-weight: 600; }
+
+    /* ---------- Panels ---------- */
+    main { padding: 48px 0 64px; }
+    .panel { display: none; animation: fade 0.3s ease; }
+    .panel.active { display: block; }
+    @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+    .panel > h2 { font-size: 1.9rem; margin-bottom: 6px; }
+    .lede { color: var(--muted); margin-bottom: 32px; max-width: 680px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .card h3 { font-size: 1.15rem; margin-bottom: 4px; }
+    .card .meta { color: var(--teal); font-size: 0.9rem; font-weight: 600; margin-bottom: 10px; }
+    .card ul { padding-left: 18px; color: var(--ink); }
+    .card li { margin-bottom: 4px; }
+
+    .placeholder { color: #98a3ae; font-style: italic; }
+
+    /* Timeline */
+    .timeline { border-left: 3px solid var(--teal); padding-left: 26px; margin-bottom: 40px; }
+    .t-item { position: relative; margin-bottom: 28px; }
+    .t-item::before {
+      content: "";
+      position: absolute;
+      left: -34px; top: 6px;
+      width: 13px; height: 13px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 3px solid var(--teal);
+    }
+
+    .section-title { font-size: 1.3rem; margin: 8px 0 18px; }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .pill {
+      background: var(--teal-light);
+      color: var(--teal);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 28px 0 36px; }
+    .highlight { background: var(--white); border: 1px solid var(--line); border-left: 4px solid var(--teal); border-radius: 10px; padding: 18px; }
+    .highlight strong { display: block; font-family: Georgia, serif; color: var(--navy); font-size: 1.1rem; }
+    .highlight span { color: var(--muted); font-size: 0.9rem; }
+
+    /* Contact */
+    .contact-list { list-style: none; }
+    .contact-list li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .contact-list strong { display: inline-block; width: 110px; color: var(--navy); }
+
+    footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 24px 0 40px; border-top: 1px solid var(--line); }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 2rem; }
+      .portrait { width: 140px; height: 140px; }
+      .tab-btn { padding: 12px 14px; font-size: 0.9rem; }
+    }
+  </style>
 </head>
 <body>
-  <h1>Your Name</h1>
-  <h2>Job Title | Industry</h2>
-  <p>Short professional tagline (from LinkedIn headline)</p>
 
-  <h3>About</h3>
-  <p>Paste your LinkedIn “About” summary here.</p>
+  <header>
+    <div class="wrap">
+      <div class="hero">
+        <div class="img-slot portrait">Profile photo</div>
+        <div class="hero-text">
+          <h1>Khoo Quan Jun</h1>
+          <p class="role">Incoming Medical Student &nbsp;|&nbsp; Healthcare &amp; Community Service</p>
+          <p class="tagline">Singaporean incoming medical student with hands-on experience in Cambodian hospitals and community development, committed to patient-centred care and service.</p>
+        </div>
+      </div>
 
-  <h3>Experience</h3>
-  <p>Company – Role – Duration</p>
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="about" role="tab">About</button>
+        <button class="tab-btn" data-tab="education" role="tab">Educational Achievements</button>
+        <button class="tab-btn" data-tab="professional" role="tab">Professional Achievements</button>
+        <button class="tab-btn" data-tab="contact" role="tab">Contact</button>
+      </nav>
+    </div>
+  </header>
 
-  <h3>Projects</h3>
-  <ul>
-    <li>Project 1</li>
-    <li>Project 2</li>
-  </ul>
+  <main class="wrap">
 
-  <h3>Contact</h3>
-  <p>Email: 
+    <!-- ================= ABOUT ================= -->
+    <section id="about" class="panel active">
+      <h2>About Me</h2>
+      <p class="lede">
+        I am a Singaporean incoming medical student who will be studying medicine in Australia. After completing
+        National Service, I spent time in Cambodia shadowing doctors at Calmette Hospital and a regional hospital
+        on the outskirts of Phnom Penh. I also taught English at a local orphanage and helped build homes with Habitat for Humanity.
+        These experiences showed me what good healthcare can mean for a community, and they are why I chose medicine.
+      </p>
+
+      <div class="highlights">
+        <div class="highlight"><strong>Medicine</strong><span>Incoming student, Australia</span></div>
+        <div class="highlight"><strong>National Service</strong><span>Completed, Singapore</span></div>
+        <div class="highlight"><strong>Clinical Shadowing</strong><span>Calmette Hospital &amp; regional hospital, Cambodia</span></div>
+        <div class="highlight"><strong>Volunteering</strong><span>Teaching &amp; Habitat for Humanity</span></div>
+      </div>
+
+      <h3 class="section-title">Skills &amp; Languages</h3>
+      <div class="pill-row">
+        <span class="pill">English</span>
+        <span class="pill">Conversational Khmer</span>
+        <span class="pill">Teaching &amp; Mentoring</span>
+        <span class="pill">Cross-cultural Communication</span>
+        <span class="pill">Teamwork</span>
+        <span class="pill placeholder">[Add skill]</span>
+      </div>
+    </section>
+
+    <!-- ================= EDUCATION ================= -->
+    <section id="education" class="panel">
+      <h2>Educational Achievements</h2>
+      <p class="lede">Academic background, qualifications and awards.</p>
+
+      <h3 class="section-title">Education</h3>
+      <div class="timeline">
+        <div class="t-item">
+          <div class="card">
+            <h3>Bachelor of Medicine / Doctor of Medicine</h3>
+            <p class="meta">[University name], Australia &nbsp;·&nbsp; Starting [Year]</p>
+            <p class="placeholder">[Add the program's full name, campus, and any scholarship or offer details.]</p>
+          </div>
+        </div>
+        <div class="t-item">
+          <div class="card">
+            <h3>[Pre-university qualification, e.g. GCE A-Levels / IB Diploma]</h3>
+            <p class="meta">[School name], Singapore &nbsp;·&nbsp; [Years]</p>
+            <ul>
+              <li class="placeholder">[Results or subjects taken]</li>
+              <li class="placeholder">[Leadership roles or CCA]</li>
+            </ul>
+          </div>
+        </div>
+        <div class="t-item">
+          <div class="card">
+            <h3>[Secondary school]</h3>
+            <p class="meta">[School name], Singapore &nbsp;·&nbsp; [Years]</p>
+            <ul>
+              <li class="placeholder">[Results, awards or roles]</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="section-title">Awards &amp; Certifications</h3>
+      <div class="grid">
+        <div class="card">
+          <div class="img-slot img-small">Certificate / award image</div>
+          <h3 class="placeholder">[Award name]</h3>
+          <p class="meta placeholder">[Awarding body · Year]</p>
+          <p class="placeholder">[One line on what it recognises.]</p>
+        </div>
+        <div class="card">
+          <div class="img-slot img-small">Certificate / award image</div>
+          <h3 class="placeholder">[Course or certification]</h3>
+          <p class="meta placeholder">[Provider · Year]</p>
+          <p class="placeholder">[e.g. a course taken before starting medical school]</p>
+        </div>
+        <div class="card">
+          <div class="img-slot img-small">Certificate / award image</div>
+          <h3 class="placeholder">[Award name]</h3>
+          <p class="meta placeholder">[Awarding body · Year]</p>
+          <p class="placeholder">[One line on what it recognises.]</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROFESSIONAL ================= -->
+    <section id="professional" class="panel">
+      <h2>Professional Achievements</h2>
+      <p class="lede">Clinical exposure, service, and volunteer work.</p>
+
+      <div class="grid">
+        <div class="card">
+          <div class="img-slot img-wide">Photo: Calmette Hospital</div>
+          <h3>Clinical Shadowing</h3>
+          <p class="meta">Calmette Hospital, Phnom Penh, Cambodia · [Dates]</p>
+          <ul>
+            <li>Shadowed clinicians over several weeks at one of Cambodia's main national hospitals</li>
+            <li class="placeholder">[Departments observed and key takeaways]</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="img-slot img-wide">Photo: regional hospital</div>
+          <h3>Clinical Shadowing</h3>
+          <p class="meta">Regional hospital, outskirts of Phnom Penh · [Dates]</p>
+          <ul>
+            <li>Observed care delivery in a resource-limited regional setting</li>
+            <li class="placeholder">[What you saw and learned]</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="img-slot img-wide">Photo: teaching at the orphanage</div>
+          <h3>English Teacher (Volunteer)</h3>
+          <p class="meta">Local orphanage, Cambodia · [Dates]</p>
+          <ul>
+            <li>Taught English to children over several months</li>
+            <li class="placeholder">[Class size, lessons planned, outcomes]</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="img-slot img-wide">Photo: Habitat for Humanity build</div>
+          <h3>Volunteer Builder</h3>
+          <p class="meta">Habitat for Humanity, Cambodia · [Dates]</p>
+          <ul>
+            <li>Helped build homes for families in need</li>
+            <li class="placeholder">[Number of homes, team size, your role]</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="img-slot img-wide">Photo: National Service</div>
+          <h3>National Service</h3>
+          <p class="meta">Singapore · [Dates]</p>
+          <ul>
+            <li>Completed full-time National Service</li>
+            <li class="placeholder">[Vocation, rank, responsibilities, commendations]</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" class="panel">
+      <h2>Contact</h2>
+      <p class="lede">I welcome opportunities in healthcare, research and community service. Feel free to reach out.</p>
+      <div class="card">
+        <ul class="contact-list">
+          <li><strong>Email</strong> <span class="placeholder">[your.email@example.com]</span></li>
+          <li><strong>LinkedIn</strong> <span class="placeholder">[linkedin.com/in/your-profile]</span></li>
+          <li><strong>Location</strong> Singapore → Australia</li>
+          <li><strong>Résumé</strong> <span class="placeholder">[Link to PDF]</span></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © <span id="year"></span> Khoo Quan Jun
+  </footer>
+
+  <script>
+    // Tab switching
+    const buttons = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.panel');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
